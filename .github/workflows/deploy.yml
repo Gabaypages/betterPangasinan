@@ -3,14 +3,18 @@ name: Deploy to Cloudflare Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "0 0 * * *"
   workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout upstream
         uses: actions/checkout@v4
+        with:
+          repository: jadolation/betterPangasinan
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -27,4 +31,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy public --project-name=betterpangasinann
+          command: pages deploy public --project-name=betterpangasinan
